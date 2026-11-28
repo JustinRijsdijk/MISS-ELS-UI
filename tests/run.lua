@@ -21,8 +21,10 @@ function Eq(actual, expected, label)
 end
 
 dofile('client/view.lua')
+dofile('shared/themes.lua')
 
 dofile('tests/view_test.lua')
+dofile('tests/themes_test.lua')
 
 print(passed .. ' passed, ' .. failed .. ' failed')
 os.exit(failed == 0 and 0 or 1)

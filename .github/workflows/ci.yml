@@ -26,7 +26,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y lua5.4
 
       - name: Syntax check
-        run: luac5.4 -p fxmanifest.lua config.lua client/*.lua tests/*.lua
+        run: luac5.4 -p fxmanifest.lua config.lua client/*.lua shared/*.lua server/*.lua tests/*.lua
 
       - name: Run tests
         run: lua5.4 tests/run.lua

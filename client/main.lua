@@ -8,6 +8,7 @@ local hornDown = false
 local lastMessage = nil
 local isElsVehicle = false -- whether the UI currently shows a vehicle
 local configCache = {}     -- GetVehicleConfig result per model; false when not available
+local currentTheme = nil   -- the theme the UI shows now
 
 --- Calls a MISS-ELS export; nil when MISS-ELS isn't running or doesn't have it.
 local function els(name, ...)
@@ -127,6 +128,104 @@ local function openPanel()
     end)
 end
 
+-- themes -----------------------------------------------------------------
+
+--- Installed themes, as found by server/themes.lua: { [name] = info }
+local function installedThemes()
+    local themes = {}
+    for _, theme in ipairs(GlobalState.elsUiThemes or {}) do themes[theme.name] = theme end
+    return themes
+end
+
+local function playerChoice()
+    local choice = GetResourceKvpString('theme')
+    return choice ~= '' and choice or nil
+end
+
+--- Picks the theme for the vehicle the player is in, and tells the host page
+--- to load it when it changed.
+local function applyTheme(force)
+    local installed = {}
+    for name in pairs(installedThemes()) do installed[name] = true end
+
+    local name = ElsUiThemes.select({
+        installed = installed,
+        playerChoice = playerChoice(),
+        allowPlayerChoice = Config.AllowPlayerThemes,
+        vehicleTheme = vehicle ~= 0
+            and ElsUiThemes.vehicleTheme(Config.VehicleThemes, GetEntityModel(vehicle), GetHashKey)
+            or nil,
+        globalTheme = Config.Theme,
+    })
+
+    if name == currentTheme and not force then return end
+    currentTheme = name
+
+    -- the host page loads themes/<name>/index.html; the theme then says 'ready'
+    SendNUIMessage({ type = 'host:theme', name = name })
+end
+
+local function notify(message)
+    if GetResourceState('chat') == 'started' then
+        TriggerEvent('chat:addMessage', { args = { 'ELS UI', message } })
+    else
+        BeginTextCommandThefeedPost('STRING')
+        AddTextComponentSubstringPlayerName('ELS UI: ' .. message)
+        EndTextCommandThefeedPostTicker(false, false)
+    end
+end
+
+--- /elsui            list the themes
+--- /elsui theme NAME use a theme (saved for next time)
+--- /elsui theme reset back to the server's choice
+RegisterCommand(Config.Command, function(_, args)
+    local themes = installedThemes()
+
+    if args[1] ~= 'theme' or not args[2] then
+        local names = {}
+        for name, theme in pairs(themes) do
+            names[#names + 1] = name .. (theme.title ~= name and (' (' .. theme.title .. ')') or '')
+                .. (name == currentTheme and ' *' or '')
+        end
+        table.sort(names)
+
+        notify('Themes: ' .. (#names > 0 and table.concat(names, ', ') or 'none installed')
+            .. (Config.AllowPlayerThemes and ('. Use /' .. Config.Command .. ' theme <name> to pick one.') or '.'))
+        return
+    end
+
+    if not Config.AllowPlayerThemes then
+        notify('This server doesn\'t let players pick a theme.')
+        return
+    end
+
+    local name = args[2]:lower()
+    if name == 'reset' then
+        DeleteResourceKvp('theme')
+        applyTheme()
+        notify('Back to the server\'s theme: ' .. tostring(currentTheme) .. '.')
+        return
+    end
+
+    if not themes[name] then
+        notify('There is no theme "' .. name .. '". Type /' .. Config.Command .. ' to see the themes.')
+        return
+    end
+
+    SetResourceKvp('theme', name)
+    applyTheme()
+    notify('Theme set to ' .. themes[name].title .. '.')
+end, false)
+
+TriggerEvent('chat:addSuggestion', '/' .. Config.Command, 'MISS-ELS UI: list or pick a theme', {
+    { name = 'theme', help = '"theme" followed by a theme name, or "theme reset"' },
+})
+
+-- new or removed themes (resource restart)
+AddStateBagChangeHandler('elsUiThemes', 'global', function()
+    SetTimeout(0, function() applyTheme() end)
+end)
+
 local function sendSettings()
     SendNUIMessage({
         type = 'settings',
@@ -144,8 +243,16 @@ RegisterKeyMapping('miss-els-ui:panel', 'Open the ELS control panel', 'keyboard'
 
 -- NUI -> Lua
 
+-- the host page is loaded: tell it which theme to show
+RegisterNUICallback('hostReady', function(_, cb)
+    applyTheme(true)
+    cb({})
+end)
+
+-- a theme is loaded: send it everything it needs
 RegisterNUICallback('ready', function(_, cb)
     sendSettings()
+    if panelOpen then SendNUIMessage({ type = 'panel', open = true }) end
     lastMessage = nil
     update()
     cb({})
@@ -196,6 +303,8 @@ Citizen.CreateThread(function()
             vehicle = veh
             lastMessage = nil
             if veh == 0 then closePanel() end
+            -- a vehicle can have its own theme (Config.VehicleThemes)
+            applyTheme()
         end
 
         update()

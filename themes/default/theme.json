@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "name": "Default",
+  "version": "0.2.0",
+  "author": "Justin Rijsdijk",
+  "description": "Dark glass HUD in a corner, with a control panel for stages, siren, high beams and horn."
+}

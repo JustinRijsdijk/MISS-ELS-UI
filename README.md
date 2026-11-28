@@ -1,6 +1,6 @@
 # MISS-ELS-UI
 
-A HUD and control panel for [MISS-ELS](https://github.com/matsn0w/MISS-ELS) 3, built only on its public API (the `els` state bag and its exports). It shows the light stages, siren, high beams, horn and indicators of the vehicle you're in, and lets you switch them with the mouse.
+A HUD and control panel for [MISS-ELS](https://github.com/matsn0w/MISS-ELS) 3, built only on its public API (the `els` state bag and its exports). It shows the light stages, siren, high beams, horn and indicators of the vehicle you're in, and lets you switch them with the mouse. The look comes from swappable **themes**.
 
 - **HUD**: always visible in an ELS vehicle. It shows each stage with its name and the key it's bound to, the active siren tone, flashing high beams, the horn and the indicators.
 - **Control panel**: opens with its own key. Click a stage to toggle it, choose a siren tone, toggle flashing high beams or hold the horn.
@@ -25,7 +25,17 @@ Every change goes through MISS-ELS' `RequestVehicleState`, so the same rules app
 
 ## Configuration
 
-See [`config.lua`](config.lua): the name of the MISS-ELS resource, whether to show the HUD, its position and size, the panel key, and whether passengers may use the panel.
+See [`config.lua`](config.lua): the name of the MISS-ELS resource, whether to show the HUD, its position and size, the panel key, whether passengers may use the panel, and the themes.
+
+## Themes
+
+A theme is a folder in `themes/`. `default` and `minimal` are included; to add one, unpack it into `themes/` and restart the resource. Which theme is shown:
+
+1. the player's own choice: `/elsui` lists the themes, `/elsui theme <name>` picks one, `/elsui theme reset` goes back (can be turned off with `Config.AllowPlayerThemes`)
+2. the theme for the vehicle model: `Config.VehicleThemes = { police3 = 'minimal' }`
+3. the server's theme: `Config.Theme`
+
+Making your own theme is a web page with any framework, or none. See [docs/themes.md](docs/themes.md) for the protocol.
 
 ## Stage names and siren tones
 
@@ -35,10 +45,12 @@ When MISS-ELS offers a `GetVehicleConfig(vehicle)` client export, the UI uses it
 
 ## Development
 
-The resource has two parts:
+The resource has these parts:
 
-- `client/`: Lua. `view.lua` is pure (no FiveM natives) and unit tested; `main.lua` talks to MISS-ELS and the UI.
-- `web/`: the UI, in Vue 3 + Tailwind CSS 4 (Vite, TypeScript). It builds into `html/`, which `fxmanifest.lua` loads.
+- `client/` and `server/`: Lua. `client/view.lua` and `shared/themes.lua` are pure (no FiveM natives) and unit tested; `client/main.lua` talks to MISS-ELS and the UI, `server/themes.lua` finds the installed themes.
+- `html/`: the host page. It loads the selected theme in an iframe and relays messages (plain JavaScript, no build).
+- `themes/`: the themes. `minimal` is plain HTML; `default` is built from `web/`.
+- `web/`: the default theme, in Vue 3 + Tailwind CSS 4 (Vite, TypeScript). It builds into `themes/default/`.
 
 ```bash
 # Lua tests (from the repository root)
@@ -49,11 +61,11 @@ lua5.4 tests/run.lua
 cd web
 npm ci
 npm run dev        # the UI in a browser, with a demo vehicle
-npm run build      # build into ../html for FiveM
+npm run build      # build the default theme into ../themes/default
 npm run lint       # ESLint
 npm run typecheck  # vue-tsc
 npx playwright install chromium
-npm test           # browser tests against the build
+npm test           # browser tests: the host page and both themes
 ```
 
 To try a change in game, run `npm run build` and `restart MISS-ELS-UI`.

@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "name": "Minimal",
+  "version": "0.2.0",
+  "author": "Justin Rijsdijk",
+  "description": "A single line at the bottom of the screen. Plain HTML and JavaScript: a starting point for your own theme."
+}

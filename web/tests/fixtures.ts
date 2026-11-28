@@ -17,7 +17,8 @@ export const test = base.extend<{ calls: Call[] }>({
         await route.fulfill({ json: { ok: true } });
       });
 
-      await page.goto("");
+      // the default theme on its own; host.spec.ts tests it inside the host
+      await page.goto("themes/default/index.html");
       await use(calls);
     },
     // every test opens the page, also those that don't look at the calls

@@ -83,6 +83,8 @@ const POSITIONS: HudPosition[] = [
 /** Applies a message from Lua. Unknown or malformed messages are ignored. */
 export const handleMessage = (message: unknown) => {
   if (!message || typeof message !== "object") return;
+  // replies to relayed calls are handled by post()
+  if ((message as { source?: string }).source === "miss-els-ui") return;
   const data = message as NuiMessage;
 
   switch (data.type) {
@@ -133,8 +135,47 @@ declare global {
 
 const resourceName = () => window.GetParentResourceName?.() ?? "miss-els-ui";
 
-/** Calls a RegisterNUICallback handler in client/main.lua. */
+/** In FiveM this theme runs inside the host page (html/index.html). */
+const inHost = window.parent !== window;
+
+let nextId = 1;
+const pending = new Map<number, (response: unknown) => void>();
+
+// the host answers relayed calls with { source, id, response }
+window.addEventListener("message", (event: MessageEvent) => {
+  const data = event.data as {
+    source?: string;
+    id?: number;
+    response?: unknown;
+  };
+  if (event.source !== window.parent || data?.source !== "miss-els-ui") return;
+  if (typeof data.id !== "number") return;
+
+  pending.get(data.id)?.(data.response ?? null);
+  pending.delete(data.id);
+});
+
+/**
+ * Calls a RegisterNUICallback handler in client/main.lua: through the host
+ * page (the theme protocol, see docs/themes.md), or directly when this page
+ * runs on its own (development, tests).
+ */
 export const post = async <T = unknown>(event: string, data: unknown = {}) => {
+  if (inHost) {
+    const id = nextId++;
+    return new Promise<T | null>((resolve) => {
+      pending.set(id, (response) => resolve(response as T));
+      window.parent.postMessage(
+        { source: "miss-els-ui", id, event, data },
+        "*",
+      );
+      // never wait forever (e.g. when the host page is reloaded)
+      setTimeout(() => {
+        if (pending.delete(id)) resolve(null);
+      }, 5000);
+    });
+  }
+
   try {
     const response = await fetch(`https://${resourceName()}/${event}`, {
       method: "POST",

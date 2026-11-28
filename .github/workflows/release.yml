@@ -31,7 +31,7 @@ jobs:
       - name: Package the resource
         run: |
           mkdir -p dist/MISS-ELS-UI
-          cp -r fxmanifest.lua config.lua client html README.md dist/MISS-ELS-UI/
+          cp -r fxmanifest.lua config.lua client shared server html themes docs README.md dist/MISS-ELS-UI/
           cd dist && zip -r MISS-ELS-UI.zip MISS-ELS-UI
 
       - name: Create the release

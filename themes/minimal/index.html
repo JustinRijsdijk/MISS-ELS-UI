@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MISS-ELS UI: Minimal</title>
+    <!--
+      A complete theme in one file, without a build step. It shows how the
+      theme protocol works (see docs/themes.md):
+      - it receives Lua's messages as window "message" events
+      - it calls Lua with parent.postMessage({ source: "miss-els-ui", id, event, data })
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+        overflow: hidden;
+        font: 13px/1.4 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+        color: #fff;
+        user-select: none;
+      }
+
+      .bar {
+        position: fixed;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .bar[hidden] {
+        display: none;
+      }
+
+      .stage,
+      .tone {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        padding: 2px 9px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.6);
+        font: inherit;
+      }
+
+      .stage[aria-pressed="true"] {
+        background: #3b82f6;
+        border-color: #3b82f6;
+        color: #fff;
+      }
+
+      .tone[aria-pressed="true"] {
+        background: #ef4444;
+        border-color: #ef4444;
+        color: #fff;
+      }
+
+      button:not(:disabled) {
+        cursor: pointer;
+      }
+
+      .label {
+        color: rgba(255, 255, 255, 0.45);
+        margin-left: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" id="bar" hidden aria-label="Emergency lights"></div>
+
+    <script>
+      "use strict";
+
+      var bar = document.getElementById("bar");
+      var vehicle = null;
+      var canControl = false;
+      var panelOpen = false;
+      var showHud = true;
+
+      // --- the theme protocol -------------------------------------------
+      var nextId = 1;
+      var pending = {};
+
+      /** Calls Lua through the host page; resolves with Lua's answer. */
+      function callLua(event, data) {
+        var id = nextId++;
+        return new Promise(function (resolve) {
+          pending[id] = resolve;
+          window.parent.postMessage(
+            { source: "miss-els-ui", id: id, event: event, data: data || {} },
+            "*",
+          );
+        });
+      }
+
+      window.addEventListener("message", function (event) {
+        var data = event.data || {};
+
+        // an answer to callLua
+        if (data.source === "miss-els-ui") {
+          if (pending[data.id]) pending[data.id](data.response);
+          delete pending[data.id];
+          return;
+        }
+
+        // a message from Lua
+        if (data.type === "vehicle") {
+          vehicle = data.view || null;
+          canControl = data.canControl === true;
+          if (!vehicle) panelOpen = false;
+        } else if (data.type === "panel") {
+          panelOpen = data.open === true && vehicle !== null;
+        } else if (data.type === "settings") {
+          showHud = data.showHud !== false;
+        }
+        render();
+      });
+
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && panelOpen) callLua("close");
+      });
+
+      // --- rendering ----------------------------------------------------
+      /** Lua encodes an empty table as {} instead of []. */
+      function list(value) {
+        if (Array.isArray(value)) return value;
+        return value && typeof value === "object" ? Object.values(value) : [];
+      }
+
+      function button(className, text, pressed, onClick) {
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = className;
+        el.textContent = text; // text only, never HTML
+        el.setAttribute("aria-pressed", String(pressed));
+        el.disabled = !panelOpen || !canControl;
+        el.addEventListener("click", onClick);
+        return el;
+      }
+
+      function render() {
+        bar.replaceChildren();
+        bar.hidden = !vehicle || (!showHud && !panelOpen);
+        if (bar.hidden) return;
+
+        list(vehicle.stages).forEach(function (stage) {
+          var text = (stage.key ? stage.key + " " : "") + stage.name;
+          bar.append(
+            button("stage", text, stage.on === true, function () {
+              callLua("action", { type: "stage", number: stage.number });
+            }),
+          );
+        });
+
+        var label = document.createElement("span");
+        label.className = "label";
+        label.textContent = "Siren";
+        bar.append(label);
+
+        [0].concat(list(vehicle.sirens)).forEach(function (tone) {
+          bar.append(
+            button("tone", tone === 0 ? "Off" : String(tone), vehicle.siren === tone, function () {
+              callLua("action", { type: "siren", tone: tone });
+            }),
+          );
+        });
+      }
+
+      // tell Lua we're loaded, so it sends the settings and the vehicle
+      callLua("ready");
+    </script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
-# built UI (npm run build in web/); release zips include it
-html/
+# the default theme is built from web/ (npm run build); release zips include it
+themes/default/*
+!themes/default/theme.json
 
 # web tooling
 web/node_modules/

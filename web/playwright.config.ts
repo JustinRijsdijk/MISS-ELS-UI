@@ -2,8 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.PORT ?? 4175);
 
-// The tests run against the production build in ../html (npm run build first),
-// served by `vite preview`; they talk to it like client/main.lua does.
+// The tests run against the resource folder: the host page (../html) and the
+// themes (../themes; npm run build first for the default theme). They talk to
+// the pages like client/main.lua does.
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -30,8 +31,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npx vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}/`,
+    command: "node tests/serve.mjs",
+    url: `http://localhost:${port}/html/index.html`,
     reuseExistingServer: !process.env.CI,
+    env: { PORT: String(port) },
   },
 });

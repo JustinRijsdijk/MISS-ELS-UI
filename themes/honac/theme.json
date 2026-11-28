@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "name": "ECU remote",
+  "version": "0.1.0",
+  "author": "Justin Rijsdijk",
+  "description": "A Dutch emergency vehicle remote control panel: lit keys for the signals, alley lights, takedown lights and stop matrix."
+}

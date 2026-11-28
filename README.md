@@ -29,7 +29,7 @@ See [`config.lua`](config.lua): the name of the MISS-ELS resource, whether to sh
 
 ## Themes
 
-A theme is a folder in `themes/`. `default` and `minimal` are included; to add one, unpack it into `themes/` and restart the resource. Which theme is shown:
+A theme is a folder in `themes/`. Included are `default` (a HUD and control panel), `minimal` (a single line) and `honac` (a remote control panel like those in Dutch emergency vehicles). To add one, unpack it into `themes/` and restart the resource. Which theme is shown:
 
 1. the player's own choice: `/elsui` lists the themes, `/elsui theme <name>` picks one, `/elsui theme reset` goes back (can be turned off with `Config.AllowPlayerThemes`)
 2. the theme for the vehicle model: `Config.VehicleThemes = { police3 = 'minimal' }`

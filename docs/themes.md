@@ -4,6 +4,32 @@ The look of MISS-ELS-UI comes from a **theme**: a folder in `themes/` with a web
 
 - `default`: a dark glass HUD in a corner and a control panel (Vue + Tailwind, built from `web/`)
 - `minimal`: a single line at the bottom of the screen, in plain HTML and JavaScript. It's a good starting point for your own theme.
+- `honac`: a remote control panel like those in Dutch emergency vehicles, with lit keys (plain HTML, CSS and JavaScript). See below for setting up its keys.
+
+## The `honac` remote
+
+Each key switches a light stage of the vehicle:
+
+| Key | Does |
+| --- | --- |
+| Optical and audible signals (pink) | Siren on with the first allowed tone (turning stage 1 on first when needed), or siren off |
+| Optical signals (blue) | Stage 1 |
+| Alley light left / right, Takedown lights, PD lights (green), Stop matrix front / rear, Follow matrix rear, Amber signals | The stage with a matching name, e.g. "Takedown", "Alley links", "Stop voor", "Volg", "Amber" or "Warning" |
+| KK | Short press: the grille flashers stage. Hold: flashing high beams |
+| Power | Everything off, and the remote goes to standby; press again to switch it back on |
+
+Keys without a matching stage on the vehicle are dimmed. To link keys to stages yourself, edit `themes/honac/buttons.json`: a number is a stage number, a text is matched against the stage names (a regular expression, case-insensitive). The `label` is the text on the housing.
+
+```json
+{
+  "label": "ECU REMOTE",
+  "keys": { "optical": 1, "takedown": 4, "alleyLeft": "^left alley" }
+}
+```
+
+Key names: `sirenSignals`, `optical`, `alleyLeft`, `takedown`, `alleyRight`, `command`, `grille`, `stopFront`, `stopRear`, `follow`, `amber`, `power`.
+
+The look is drawn in CSS and SVG. To use textures instead, set the `--texture-housing`, `--texture-plate` and `--texture-key` variables at the top of `themes/honac/style.css` to images in the theme folder.
 
 ## Installing a theme
 

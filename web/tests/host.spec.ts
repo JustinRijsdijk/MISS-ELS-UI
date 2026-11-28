@@ -47,10 +47,11 @@ test("asks Lua for the theme, then loads it", async ({ page, calls }) => {
   await expect.poll(() => events(calls)).toContain("ready");
 });
 
-test("passes Lua's messages to the theme", async ({ page }) => {
+test("passes Lua's messages to the theme", async ({ page, calls }) => {
   await send(page, { type: "host:theme", name: "default" });
   const frame = await themeFrame(page, "default");
-  await expect.poll(async () => frame.url()).toContain("default");
+  // like Lua, send the vehicle once the theme says it's ready
+  await expect.poll(() => events(calls)).toContain("ready");
 
   await send(page, vehicle());
   await expect(frame.getByTestId("hud")).toContainText("Primary");

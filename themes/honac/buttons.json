@@ -1,0 +1,7 @@
+{
+  "$comment": "Which stage each key switches. A number is a stage number; a text is matched against the stage names of the vehicle (case-insensitive, a regular expression). Leave a key out to use the built-in name matching. Keys without a stage are dimmed.",
+  "label": "ECU REMOTE",
+  "keys": {
+    "optical": 1
+  }
+}

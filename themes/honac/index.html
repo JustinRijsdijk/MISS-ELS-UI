@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MISS-ELS UI: ECU remote</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- the remote: the signal keys on the left, the function keys on the right -->
+    <section class="remote" id="remote" hidden aria-label="Emergency lights remote">
+      <span class="signal-icon" aria-hidden="true"></span>
+
+      <div class="plate plate-signals" role="group" aria-label="Signals">
+        <button type="button" class="key key-pink" data-key="sirenSignals"></button>
+        <button type="button" class="key key-blue" data-key="optical"></button>
+      </div>
+
+      <div class="plate plate-functions" role="group" aria-label="Functions">
+        <button type="button" class="key" data-key="alleyLeft"></button>
+        <button type="button" class="key" data-key="takedown"></button>
+        <button type="button" class="key" data-key="alleyRight"></button>
+        <button type="button" class="key key-green" data-key="command"></button>
+        <button type="button" class="key" data-key="grille"></button>
+
+        <button type="button" class="key" data-key="stopFront"></button>
+        <button type="button" class="key" data-key="stopRear"></button>
+        <button type="button" class="key" data-key="follow"></button>
+        <button type="button" class="key key-amber" data-key="amber"></button>
+        <button type="button" class="key" data-key="power"></button>
+      </div>
+
+      <span class="label" id="label">ECU REMOTE</span>
+      <span class="speaker" aria-hidden="true"></span>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

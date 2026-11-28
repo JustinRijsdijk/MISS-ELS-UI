@@ -1,0 +1,11 @@
+# built UI (npm run build in web/); release zips include it
+html/
+
+# web tooling
+web/node_modules/
+web/playwright-report/
+web/test-results/
+
+.DS_Store
+.idea/
+.vscode/

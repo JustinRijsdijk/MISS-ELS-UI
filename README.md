@@ -31,7 +31,7 @@ See [`config.lua`](config.lua): the name of the MISS-ELS resource, whether to sh
 
 Out of the box the UI knows which stages are on, but not their names or which siren tones a vehicle may use: the `els` state bag doesn't contain those. It then shows *Stage 1, Stage 2, …* and all four tones (MISS-ELS still refuses tones the VCF doesn't allow).
 
-When MISS-ELS offers a `GetVehicleConfig(vehicle)` client export, the UI uses it automatically to show the stage names from the VCF, only the allowed tones, and whether the horn may be used. The keys shown are always the ones each player actually bound.
+When MISS-ELS offers a `GetVehicleConfig(vehicle)` client export, the UI uses it automatically to show the stage names from the VCF, only the allowed tones, and whether the horn may be used. It also takes MISS-ELS' passenger setting from it, and shows the HUD in an ELS vehicle right away (without it, the HUD appears once the vehicle's lights are first used, because MISS-ELS creates the state then). The keys shown are always the ones each player actually bound.
 
 ## Development
 

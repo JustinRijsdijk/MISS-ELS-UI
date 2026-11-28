@@ -45,8 +45,13 @@ local function boundKeys()
 end
 
 local function canControl(veh)
-    local ped = PlayerPedId()
-    return GetPedInVehicleSeat(veh, -1) == ped or Config.PassengersCanControl
+    if GetPedInVehicleSeat(veh, -1) == PlayerPedId() then return true end
+
+    -- passengers: MISS-ELS' own setting when it shares it, otherwise ours
+    local config = vehicleConfig(veh)
+    if config and config.allowPassengers ~= nil then return config.allowPassengers == true end
+
+    return Config.PassengersCanControl
 end
 
 local function indicators(veh)

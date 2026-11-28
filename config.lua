@@ -20,5 +20,6 @@ Config.PanelKey = ''
 Config.KeepDrivingWithPanel = true
 
 -- Set this to true if MISS-ELS allows passengers to control the lights
--- (Config.AllowPassengers in MISS-ELS). MISS-ELS still checks every request.
+-- (Config.AllowPassengers in MISS-ELS). Only used when MISS-ELS doesn't share
+-- that setting through GetVehicleConfig; MISS-ELS still checks every request.
 Config.PassengersCanControl = false

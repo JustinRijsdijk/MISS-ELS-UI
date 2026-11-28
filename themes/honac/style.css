@@ -1,22 +1,24 @@
 /* ECU remote theme: a hardware remote control panel, drawn in CSS and SVG.
-   Textures can replace the drawn parts later: see the --texture-* variables. */
+   Textures can replace the drawn parts: see the --texture-* variables. */
 
 :root {
-  --housing: #172331;
-  --housing-edge: #0a1119;
-  --plate: #c5cdd2;
-  --plate-shadow: #8f999f;
-  --key-face: #f2f4f5;
-  --key-rim: #1d1f21;
-  --key-size: 64px;
+  --frame: #15191d;
+  --face: #c4cdd1;
+  --face-dark: #b3bdc2;
+  --signals-area: #d3dadd;
+  --key: #55595d;
+  --key-dark: #3c3f42;
+  --key-edge: #e8ecee;
+  --print: #959ca1; /* unlit print */
+  --print-lit: #ffffff;
+  --key-size: 62px;
 
-  --pink: #ff5f9e;
-  --blue: #3aa8ff;
-  --green: #3ddc6f;
-  --amber: #ffc531;
-  --led-on: #6dff8f;
+  --pink: #ff7fb0;
+  --blue: #5cc8ff;
+  --green: #6fe08f;
+  --amber: #ffd54a;
 
-  /* set these to url(...) to use textures instead of the drawn look */
+  /* set these to url(...) of images in this folder to use textures */
   --texture-housing: none;
   --texture-plate: none;
   --texture-key: none;
@@ -28,28 +30,28 @@ body {
   background: transparent;
   overflow: hidden;
   user-select: none;
-  font-family: "Arial Narrow", Arial, ui-sans-serif, system-ui, sans-serif;
+  font-family: Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
-/* --- housing ------------------------------------------------------------ */
+/* --- housing: a dark frame around a light faceplate ---------------------- */
 
 .remote {
   position: fixed;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 18px;
-  padding: 30px 26px 34px;
-  border: 2px solid var(--housing-edge);
-  border-radius: 18px;
+  gap: 14px;
+  padding: 30px 26px 30px 0;
+  border: 9px solid var(--frame);
+  border-radius: 12px;
   background:
     var(--texture-housing),
-    linear-gradient(160deg, #253447 0%, var(--housing) 45%, #0f1822 100%);
+    linear-gradient(170deg, #ccd4d8 0%, var(--face) 55%, var(--face-dark) 100%);
   background-size: cover;
   box-shadow:
-    0 14px 40px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    inset 0 -2px 0 rgb(0 0 0 / 0.5);
+    0 12px 36px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 0 0 1px #000;
 }
 
 .remote[hidden] {
@@ -77,111 +79,101 @@ body {
   transform-origin: top left;
 }
 
-/* the wireless mark and the speaker grille of the housing */
+/* the wireless mark, the label and the speaker grille on the faceplate */
 .signal-icon {
   position: absolute;
-  top: 9px;
-  left: 26px;
+  top: 8px;
+  left: 168px;
   width: 22px;
-  height: 16px;
-  background: no-repeat center / contain
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16' fill='none' stroke='%23c5cdd2' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 3a8 8 0 0 0 0 10M8 5.5a4.5 4.5 0 0 0 0 5'/%3E%3Ccircle cx='12' cy='8' r='1.2' fill='%23c5cdd2' stroke='none'/%3E%3C/svg%3E");
-}
-
-.speaker {
-  position: absolute;
-  right: 14px;
-  bottom: 10px;
-  width: 18px;
   height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #0a1119 1.2px, transparent 1.4px) 0 0 / 4px 4px;
-  opacity: 0.9;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18' fill='none' stroke='%23555b60' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 2.5a9 9 0 0 0 0 13M9 5.5a5 5 0 0 0 0 7'/%3E%3Ccircle cx='14' cy='9' r='1.6' fill='%23555b60' stroke='none'/%3E%3C/svg%3E");
 }
 
 .label {
   position: absolute;
-  left: 26px;
-  bottom: 10px;
-  color: #dfe5e9;
+  left: 14px;
+  bottom: 8px;
+  color: #f7f9fa;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
 }
 
-/* --- key plates --------------------------------------------------------- */
+.speaker {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #2b3034 1px, transparent 1.3px) 0 0 / 3px 3px,
+    #3b4146;
+}
+
+/* --- key areas ----------------------------------------------------------- */
 
 .plate {
   display: grid;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--texture-plate), linear-gradient(#d3dadf, var(--plate));
-  background-size: cover;
-  box-shadow:
-    inset 0 2px 3px rgb(0 0 0 / 0.35),
-    0 1px 0 rgb(255 255 255 / 0.15);
+  gap: 14px;
 }
 
+/* the signal keys sit in a lighter area on the left of the faceplate */
 .plate-signals {
   grid-template-columns: repeat(2, var(--key-size));
+  align-self: stretch;
+  align-content: center;
+  margin: -30px 0;
+  padding: 30px 18px;
+  border-right: 1px solid rgb(0 0 0 / 0.08);
+  background: var(--texture-plate), var(--signals-area);
+  background-size: cover;
 }
 
 .plate-functions {
   grid-template-columns: repeat(5, var(--key-size));
 }
 
-/* --- keys --------------------------------------------------------------- */
+/* --- keys ---------------------------------------------------------------- */
 
 .key {
-  --tint: var(--key-face);
-  --tint-light: #ffffff;
-  --led: #59636a;
+  --edge: var(--key-edge);
+  /* backlit white keys glow pale blue, which shows on the light faceplate */
+  --glow: rgb(140 200 255 / 0.95);
   position: relative;
   width: var(--key-size);
   height: var(--key-size);
   padding: 0;
-  border: 3px solid var(--key-rim);
-  border-radius: 7px;
-  background: var(--texture-key), linear-gradient(160deg, var(--tint-light), var(--tint));
+  border: 3px solid var(--edge);
+  border-radius: 3px;
+  background:
+    var(--texture-key),
+    linear-gradient(165deg, var(--key) 0%, var(--key-dark) 100%);
   background-size: cover;
   box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.65),
-    0 2px 0 #4c5459,
-    0 3px 4px rgb(0 0 0 / 0.35);
-  color: #111;
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    0 2px 3px rgb(0 0 0 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.15);
+  color: var(--print);
   cursor: pointer;
   transition:
     box-shadow 120ms,
     filter 120ms,
+    color 120ms,
     transform 60ms;
 }
 
 .key svg {
   display: block;
-  width: 78%;
-  height: 78%;
+  width: 80%;
+  height: 80%;
   margin: auto;
-}
-
-/* the LED strip at the top of each key */
-.key::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 50%;
-  width: 24px;
-  height: 4px;
-  margin-left: -12px;
-  border-radius: 2px;
-  background: var(--led);
 }
 
 .key:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.65),
-    0 1px 0 #4c5459;
 }
 
 .key:focus-visible {
@@ -189,71 +181,80 @@ body {
   outline-offset: 2px;
 }
 
-/* backlit color keys: dim when off, bright when on */
+/* the signal keys have an edge in their own color */
 .key-pink {
-  --tint: #f2d5e1;
-  border-color: #c2306d;
+  --edge: var(--pink);
+  --glow: var(--pink);
 }
 .key-blue {
-  --tint: #d3e6f4;
-  border-color: #1f6fb3;
+  --edge: var(--blue);
+  --glow: var(--blue);
 }
 .key-green {
-  --tint: #d3ecdb;
-  border-color: #23944a;
+  --edge: var(--green);
+  --glow: var(--green);
 }
 .key-amber {
-  --tint: #f3e8c8;
-  border-color: #b9860b;
-}
-
-.key[aria-pressed="true"] {
-  --led: var(--led-on);
-  --tint: #ffffff;
-  box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.9),
-    0 0 0 2px rgb(255 255 255 / 0.25),
-    0 0 18px 2px var(--glow, rgb(255 255 255 / 0.55)),
-    0 2px 0 #4c5459;
-}
-
-/* lit: a strong gradient in the key's own color (no color-mix, for older NUI browsers) */
-.key-pink[aria-pressed="true"] {
-  --tint: var(--pink);
-  --tint-light: #ffb0cf;
-  --glow: var(--pink);
-  --led: #fff;
-}
-.key-blue[aria-pressed="true"] {
-  --tint: var(--blue);
-  --tint-light: #a9dcff;
-  --glow: var(--blue);
-  --led: #fff;
-}
-.key-green[aria-pressed="true"] {
-  --tint: var(--green);
-  --tint-light: #b4f5c8;
-  --glow: var(--green);
-  --led: #fff;
-}
-.key-amber[aria-pressed="true"] {
-  --tint: var(--amber);
-  --tint-light: #ffe9a8;
+  --edge: var(--amber);
   --glow: var(--amber);
-  --led: #fff;
 }
 
-/* flashing high beams (long press on the grille key) */
-.key[data-high-beam="true"]::before {
+/* unlit color keys: their color dimmed */
+.key-pink,
+.key-blue,
+.key-green,
+.key-amber {
+  border-color: color-mix(in srgb, var(--edge) 60%, #6b7175); /* modern browsers */
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .key-pink,
+  .key-blue,
+  .key-green,
+  .key-amber {
+    border-color: var(--edge);
+    filter: saturate(0.6) brightness(0.9);
+  }
+}
+
+/* unlit color keys: their colored print dimmed too */
+.key-pink:not([aria-pressed="true"]) svg,
+.key-blue:not([aria-pressed="true"]) svg,
+.key-green:not([aria-pressed="true"]) svg,
+.key-amber:not([aria-pressed="true"]) svg {
+  opacity: 0.5;
+}
+
+/* lit: the print and the edge glow, the key face brightens */
+.key[aria-pressed="true"] {
+  color: var(--print-lit);
+  border-color: var(--edge);
+  filter: none;
+  background:
+    var(--texture-key),
+    linear-gradient(165deg, #6b7075 0%, #4b4f53 100%);
+  background-size: cover;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.55),
+    0 0 14px 3px var(--glow),
+    inset 0 0 10px rgb(255 255 255 / 0.18);
+}
+
+.key[aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+
+/* flashing high beams (holding the KK key) */
+.key[data-high-beam="true"]::after {
   content: "";
   position: absolute;
+  top: 4px;
   right: 4px;
-  bottom: 4px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4fb3ff;
-  box-shadow: 0 0 6px #4fb3ff;
+  background: #6cc4ff;
+  box-shadow: 0 0 6px #6cc4ff;
   animation: blink 0.5s steps(1) infinite;
 }
 
@@ -266,8 +267,7 @@ body {
 /* keys this vehicle has no stage for */
 .key:disabled {
   cursor: not-allowed;
-  filter: grayscale(1) brightness(0.8);
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 /* outside the control panel the remote only shows the state */
@@ -277,9 +277,13 @@ body {
 
 /* standby: the remote is switched off, only the power key is lit */
 .remote.standby .key:not([data-key="power"]) {
-  filter: grayscale(1) brightness(0.55);
+  filter: brightness(0.6) saturate(0.3);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
 }
 
 .remote.standby .key[data-key="power"] {
-  --led: #ff4d4d;
+  --edge: #ff6b6b;
+  --glow: #ff6b6b;
+  color: #ffb3b3;
+  border-color: #ff6b6b;
 }

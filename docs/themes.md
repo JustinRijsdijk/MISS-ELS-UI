@@ -51,11 +51,11 @@ A theme is a web page. MISS-ELS-UI loads it in a full-screen, transparent iframe
 The theme SDK does the talking for you: it keeps the state up to date and has a function for every action.
 
 ```bash
-npm install miss-els-ui-theme-sdk
+npm install @justinrijsdijk/miss-els-ui-theme-sdk
 ```
 
 ```ts
-import { connect } from "miss-els-ui-theme-sdk";
+import { connect } from "@justinrijsdijk/miss-els-ui-theme-sdk";
 
 const els = connect(); // also tells MISS-ELS-UI the theme is loaded
 

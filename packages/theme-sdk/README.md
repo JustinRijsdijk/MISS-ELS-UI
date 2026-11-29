@@ -1,13 +1,13 @@
-# miss-els-ui-theme-sdk
+# @justinrijsdijk/miss-els-ui-theme-sdk
 
 Make themes for [MISS-ELS-UI](https://github.com/JustinRijsdijk/MISS-ELS-UI), the HUD and control panel for [MISS-ELS](https://github.com/matsn0w/MISS-ELS). The SDK talks to MISS-ELS-UI for your theme: it keeps the vehicle's state up to date and has a function for every action. It works with any framework (Vue, React, Svelte, …) or none, and has TypeScript types.
 
 ```bash
-npm install miss-els-ui-theme-sdk
+npm install @justinrijsdijk/miss-els-ui-theme-sdk
 ```
 
 ```ts
-import { connect, findStage } from "miss-els-ui-theme-sdk";
+import { connect, findStage } from "@justinrijsdijk/miss-els-ui-theme-sdk";
 
 const els = connect(); // tells MISS-ELS-UI the theme is loaded
 

@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
-    "miss-els-ui-theme-sdk": "^1.0.0",
+    "@justinrijsdijk/miss-els-ui-theme-sdk": "^1.0.0",
     "vue": "^3.5.46"
   },
   "devDependencies": {

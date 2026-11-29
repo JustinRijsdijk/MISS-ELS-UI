@@ -2,7 +2,7 @@ import {
   connect,
   type ElsAction,
   type ThemeState,
-} from "miss-els-ui-theme-sdk";
+} from "@justinrijsdijk/miss-els-ui-theme-sdk";
 import { reactive, readonly } from "vue";
 
 // the default theme on the SDK, like any other theme: the SDK talks to Lua
@@ -11,7 +11,7 @@ export type {
   HudPosition,
   StageView,
   VehicleView,
-} from "miss-els-ui-theme-sdk";
+} from "@justinrijsdijk/miss-els-ui-theme-sdk";
 
 export const client = connect({ autoReady: false });
 

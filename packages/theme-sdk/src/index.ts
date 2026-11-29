@@ -1,7 +1,7 @@
 /**
  * MISS-ELS-UI theme SDK: everything a theme needs to talk to MISS-ELS-UI.
  *
- *   import { connect } from "miss-els-ui-theme-sdk";
+ *   import { connect } from "@justinrijsdijk/miss-els-ui-theme-sdk";
  *
  *   const els = connect();
  *   els.subscribe((state) => render(state));

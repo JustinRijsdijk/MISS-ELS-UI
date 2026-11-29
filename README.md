@@ -35,7 +35,7 @@ The look comes from a theme. `default` and `minimal` are included; more themes c
 2. the theme for the vehicle model: `Config.VehicleThemes = { police3 = 'minimal' }`
 3. the server's theme: `Config.Theme`
 
-Making your own theme is a web page with any framework, or none. The [theme SDK](packages/theme-sdk) (`npm install miss-els-ui-theme-sdk`) does the talking to MISS-ELS-UI; see [docs/themes.md](docs/themes.md).
+Making your own theme is a web page with any framework, or none. The [theme SDK](packages/theme-sdk) (`npm install @justinrijsdijk/miss-els-ui-theme-sdk`) does the talking to MISS-ELS-UI; see [docs/themes.md](docs/themes.md).
 
 ## Stage names and siren tones
 

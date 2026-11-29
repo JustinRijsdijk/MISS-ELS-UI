@@ -1,5 +1,5 @@
 {
-  "name": "miss-els-ui-theme-sdk",
+  "name": "@justinrijsdijk/miss-els-ui-theme-sdk",
   "version": "1.0.0",
   "description": "Make themes for MISS-ELS-UI: the protocol, types and helpers, for any framework or none.",
   "license": "MIT",
@@ -29,6 +29,9 @@
     "type": "git",
     "url": "git+https://github.com/JustinRijsdijk/MISS-ELS-UI.git",
     "directory": "packages/theme-sdk"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --minify --format=iife --global-name=MissElsUi --target=chrome90 --outfile=dist/miss-els-ui-theme-sdk.js",

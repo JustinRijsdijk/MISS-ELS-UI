@@ -29,13 +29,13 @@ See [`config.lua`](config.lua): the name of the MISS-ELS resource, whether to sh
 
 ## Themes
 
-A theme is a folder in `themes/`. `default` and `minimal` are included; to add one, unpack it into `themes/` and restart the resource. Which theme is shown:
+The look comes from a theme. `default` and `minimal` are included; more themes can be installed as their own resource (`ensure my-theme`, found automatically) or as a folder in `themes/`. Which theme is shown:
 
 1. the player's own choice: `/elsui` lists the themes, `/elsui theme <name>` picks one, `/elsui theme reset` goes back (can be turned off with `Config.AllowPlayerThemes`)
 2. the theme for the vehicle model: `Config.VehicleThemes = { police3 = 'minimal' }`
 3. the server's theme: `Config.Theme`
 
-Making your own theme is a web page with any framework, or none. See [docs/themes.md](docs/themes.md) for the protocol.
+Making your own theme is a web page with any framework, or none. The [theme SDK](packages/theme-sdk) (`npm install miss-els-ui-theme-sdk`) does the talking to MISS-ELS-UI; see [docs/themes.md](docs/themes.md).
 
 ## Stage names and siren tones
 
@@ -47,27 +47,28 @@ When MISS-ELS offers a `GetVehicleConfig(vehicle)` client export, the UI uses it
 
 The resource has these parts:
 
-- `client/` and `server/`: Lua. `client/view.lua` and `shared/themes.lua` are pure (no FiveM natives) and unit tested; `client/main.lua` talks to MISS-ELS and the UI, `server/themes.lua` finds the installed themes.
+- `client/`, `server/` and `shared/`: Lua. `client/view.lua` and `shared/themes.lua` are pure (no FiveM natives) and unit tested; `client/main.lua` talks to MISS-ELS and the UI, `server/themes.lua` finds the installed themes (folders and theme resources).
 - `html/`: the host page. It loads the selected theme in an iframe and relays messages (plain JavaScript, no build).
-- `themes/`: the themes. `minimal` is plain HTML; `default` is built from `web/`.
+- `themes/`: the included themes. `minimal` is plain HTML; `default` is built from `web/`.
+- `packages/theme-sdk/`: the theme SDK, published to npm. The default theme uses it too.
 - `web/`: the default theme, in Vue 3 + Tailwind CSS 4 (Vite, TypeScript). It builds into `themes/default/`.
 
+The JavaScript parts are an npm workspace; run these from the repository root:
+
 ```bash
-# Lua tests (from the repository root)
-lua5.4 tests/run.lua
+npm ci
+npm run build      # the SDK, then the default theme into themes/default
+npm run lint       # ESLint
+npm run typecheck  # tsc and vue-tsc
+npx playwright install chromium
+npm test           # SDK tests, then browser tests (host page and themes)
 ```
 
 ```bash
-cd web
-npm ci
-npm run dev        # the UI in a browser, with a demo vehicle
-npm run build      # build the default theme into ../themes/default
-npm run lint       # ESLint
-npm run typecheck  # vue-tsc
-npx playwright install chromium
-npm test           # browser tests: the host page and both themes
+npm run dev -w web        # the default theme in a browser, with a demo vehicle
+lua5.4 tests/run.lua      # Lua tests
 ```
 
 To try a change in game, run `npm run build` and `restart MISS-ELS-UI`.
 
-CI runs the Lua tests, lint, type check, build and browser tests on every push and pull request. Pushing a tag like `v0.1.0` publishes a release with a ready-to-use zip.
+CI runs all of this on every push and pull request. Pushing a tag like `v0.3.0` publishes a release with a ready-to-use zip and the single-file SDK.

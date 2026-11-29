@@ -1,14 +1,14 @@
-import { handleMessage } from "./nui";
+import { client } from "./nui";
 
 /** Development only: fills the UI with a vehicle, so it can be styled in a browser. */
 export const startDemo = () => {
-  handleMessage({
+  client.receive({
     type: "settings",
     showHud: true,
     position: "bottom-right",
     scale: 1,
   });
-  handleMessage({
+  client.receive({
     type: "vehicle",
     canControl: true,
     indicators: { left: true, right: false },
@@ -40,5 +40,5 @@ export const startDemo = () => {
       detailed: true,
     },
   });
-  handleMessage({ type: "panel", open: true });
+  client.receive({ type: "panel", open: true });
 };

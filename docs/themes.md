@@ -1,18 +1,32 @@
 # Themes
 
-The look of MISS-ELS-UI comes from a **theme**: a folder in `themes/` with a web page. Two themes are included:
+The look of MISS-ELS-UI comes from a **theme**: a web page that shows the vehicle's lights and lets players switch them. Two themes are included:
 
 - `default`: a dark glass HUD in a corner and a control panel (Vue + Tailwind, built from `web/`)
-- `minimal`: a single line at the bottom of the screen, in plain HTML and JavaScript. It's a good starting point for your own theme.
+- `minimal`: a single line at the bottom of the screen, in plain HTML and JavaScript
+
+More themes can be added as their own resource, or as a folder in `themes/`.
 
 ## Installing a theme
 
-1. Unpack the theme into `themes/`, so you get `themes/<name>/theme.json` and `themes/<name>/index.html`. The folder name may only contain lower case letters, digits, `-` and `_`.
-2. Restart the resource (`restart MISS-ELS-UI`). The server console lists the themes it loaded, and says why it skipped one.
-3. Pick it in `config.lua`:
+**As a resource (recommended).** Put the theme in your `resources` folder and start it, like any resource:
+
+```cfg
+ensure MISS-ELS
+ensure MISS-ELS-UI
+ensure my-theme
+```
+
+MISS-ELS-UI finds it by itself (the order doesn't matter), and updating MISS-ELS-UI never touches it.
+
+**As a folder.** Unpack the theme into `MISS-ELS-UI/themes/`, so you get `themes/<name>/theme.json` and `themes/<name>/index.html`, and restart MISS-ELS-UI. Simple, but replacing MISS-ELS-UI with a new version removes the folder too.
+
+The server console lists the themes it found when MISS-ELS-UI starts, and says why it skipped one.
+
+Then pick it in `config.lua`, by its folder or resource name (capitals don't matter):
 
 ```lua
-Config.Theme = 'classic'                          -- everyone, by default
+Config.Theme = 'my-theme'                         -- everyone, by default
 Config.VehicleThemes = { police3 = 'minimal' }   -- per vehicle model (spawn name)
 Config.AllowPlayerThemes = true                   -- players may pick their own
 ```
@@ -24,15 +38,78 @@ Config.AllowPlayerThemes = true                   -- players may pick their own
 3. `Config.Theme`.
 4. `default`, or else any installed theme.
 
-A theme that isn't installed is skipped, so a removed theme never leaves players without a UI.
+A theme that isn't installed is skipped, so a removed theme never leaves players without a UI. A theme resource with the same name as a folder theme replaces it.
 
-If your host doesn't allow listing files (the console says *Could not list the themes folder*), list the folders in `Config.Themes`.
+If your host doesn't allow listing files (the console says *Could not list the themes folder*), list the theme folders in `Config.Themes`. Theme resources are always found.
 
 ## Making a theme
 
-A theme is a web page. Any framework works, or none: `themes/minimal/index.html` is a complete theme in one file. The host page loads your `index.html` in a full-screen, transparent iframe, and relays messages between your page and the Lua side.
+A theme is a web page. MISS-ELS-UI loads it in a full-screen, transparent iframe and passes messages between your page and the Lua side. Any framework works, or none.
 
-### `theme.json`
+### With the SDK
+
+The theme SDK does the talking for you: it keeps the state up to date and has a function for every action.
+
+```bash
+npm install miss-els-ui-theme-sdk
+```
+
+```ts
+import { connect } from "miss-els-ui-theme-sdk";
+
+const els = connect(); // also tells MISS-ELS-UI the theme is loaded
+
+els.subscribe((state) => {
+  // state.vehicle (null outside an ELS vehicle), state.canControl,
+  // state.panelOpen, state.indicators, state.settings
+  render(state);
+});
+
+stageButton.onclick = () => els.toggleStage(1);
+toneButton.onclick = () => els.setSiren(2); // 0 = off
+beamButton.onclick = () => els.toggleHighBeam();
+hornButton.onpointerdown = () => els.horn(true);
+hornButton.onpointerup = () => els.horn(false);
+addEventListener("keydown", (e) => e.key === "Escape" && els.closePanel());
+```
+
+Without a build step, use the single-file version from the MISS-ELS-UI release (`miss-els-ui-theme-sdk.js`): put it next to your page and use `MissElsUi.connect()`:
+
+```html
+<script src="miss-els-ui-theme-sdk.js"></script>
+<script>
+  const els = MissElsUi.connect();
+</script>
+```
+
+The SDK also has `findStage(vehicle, 2)` or `findStage(vehicle, "takedown")` to find a stage by number or name, and TypeScript types for everything. In a normal browser (e.g. `npm run dev`) `els.receive({ type: "vehicle", ... })` fills the theme with test data.
+
+### As a resource
+
+Add one line to the theme's `fxmanifest.lua`, and list its files:
+
+```lua
+fx_version 'cerulean'
+game 'gta5'
+
+name 'My theme'           -- shown to players in /elsui
+author 'Your name'
+version '1.0.0'
+description 'What it looks like.'
+
+miss_els_ui_theme '1'                     -- the theme API version
+miss_els_ui_theme_page 'dist/index.html'  -- optional, default index.html
+
+files {
+    'dist/**/*',
+}
+```
+
+The theme's name (for `Config.Theme` and `/elsui`) is the resource name. The page must be an `.html` file inside the resource.
+
+### As a folder
+
+Put `index.html` next to a `theme.json`:
 
 ```json
 {
@@ -44,9 +121,13 @@ A theme is a web page. Any framework works, or none: `themes/minimal/index.html`
 }
 ```
 
-`api` is the version of the protocol below and must be `1`. The other fields are shown to players in `/elsui`.
+`api` is the theme API version and must be `1`. The folder name may only contain lower case letters, digits, `-` and `_`.
 
-### Receiving: messages from Lua
+### The protocol
+
+The SDK implements this; you only need it to write a theme without the SDK (like `themes/minimal/index.html`).
+
+#### Receiving: messages from Lua
 
 Listen for `message` events on `window`. Lua sends:
 
@@ -79,7 +160,7 @@ Lua encodes empty lists as `{}` instead of `[]`, so treat `stages` and `sirens` 
 
 Show names as text, never as HTML: they come from VCF files.
 
-### Sending: calling Lua
+#### Sending: calling Lua
 
 Post a message to the host page. The host passes it on and answers with the same `id`:
 
@@ -118,6 +199,7 @@ Every action goes through MISS-ELS, which applies the same rules as for its own 
 ### Tips
 
 - Keep the page background transparent: it's drawn over the game.
-- The keyboard and mouse reach your page only while the control panel is open.
-- To try a theme in a browser, open its `index.html` with `window.postMessage(...)` calls from the console, or look at `web/tests/host.spec.ts`.
-- To share a theme, zip the theme folder itself, so it unpacks into `themes/<name>/`.
+- The keyboard and mouse reach your page only while the control panel is open (`state.panelOpen`).
+- Show stage names as text, never as HTML: they come from VCF files.
+- The theme API version (`1`) only changes when the protocol does; themes for version 1 keep working until then.
+- To try a theme with the resource's own pages, see `web/tests/host.spec.ts`.

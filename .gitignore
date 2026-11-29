@@ -2,8 +2,9 @@
 themes/default/*
 !themes/default/theme.json
 
-# web tooling
-web/node_modules/
+# tooling
+node_modules/
+packages/*/dist/
 web/playwright-report/
 web/test-results/
 

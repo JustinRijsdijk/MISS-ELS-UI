@@ -1,0 +1,41 @@
+{
+  "name": "miss-els-ui-theme-sdk",
+  "version": "1.0.0",
+  "description": "Make themes for MISS-ELS-UI: the protocol, types and helpers, for any framework or none.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "fivem",
+    "miss-els",
+    "els",
+    "nui",
+    "theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JustinRijsdijk/MISS-ELS-UI.git",
+    "directory": "packages/theme-sdk"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --minify --format=iife --global-name=MissElsUi --target=chrome90 --outfile=dist/miss-els-ui-theme-sdk.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

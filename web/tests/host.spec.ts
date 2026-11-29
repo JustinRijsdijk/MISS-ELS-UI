@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test as base, expect, type Frame, type Page } from "@playwright/test";
 import { vehicle } from "./fixtures";
 
@@ -160,4 +161,61 @@ test("Lua's host messages never reach the theme", async ({ page }) => {
       ),
     )
     .toEqual(["panel"]);
+});
+
+test.describe("themes that are their own resource", () => {
+  const url = "https://cfx-nui-My-Theme/dist/index.html";
+
+  test.beforeEach(async ({ page }) => {
+    // stands in for NUI serving another resource's files
+    const minimal = readFileSync(
+      new URL("../../themes/minimal/index.html", import.meta.url),
+      "utf8",
+    );
+    await page.route("https://cfx-nui-my-theme/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: minimal }),
+    );
+  });
+
+  test("loads from the resource and talks through the host", async ({
+    page,
+    calls,
+  }) => {
+    await send(page, { type: "host:theme", name: "my-theme", url });
+
+    await expect(page.locator("#theme")).toHaveAttribute("src", url);
+    await expect.poll(() => events(calls)).toContain("ready");
+
+    const frame = page.frame({ url: /cfx-nui-my-theme/i })!;
+    await send(page, vehicle());
+    await send(page, { type: "panel", open: true });
+    await frame.getByRole("button", { name: "Q Primary" }).click();
+
+    await expect
+      .poll(() =>
+        calls
+          .filter((call) => call.event === "action")
+          .map((call) => call.data),
+      )
+      .toEqual([{ type: "stage", number: 1 }]);
+  });
+
+  test("refuses pages that aren't a theme", async ({ page }) => {
+    await send(page, { type: "host:theme", name: "default" });
+    await themeFrame(page, "default");
+
+    for (const bad of [
+      "https://example.com/index.html",
+      "https://cfx-nui-x/../other/index.html",
+      "../themes/../html/index.html",
+      "javascript:alert(1)",
+      "https://cfx-nui-x/page.php",
+    ]) {
+      await send(page, { type: "host:theme", name: "bad", url: bad });
+      await expect(page.locator("#theme")).not.toHaveAttribute("src", /.+/);
+      // back to a valid theme, so the next check starts from a loaded one
+      await send(page, { type: "host:theme", name: "default" });
+      await themeFrame(page, "default");
+    }
+  });
 });

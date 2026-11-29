@@ -89,3 +89,67 @@ Test('vehicle themes by model name', function()
     Eq(ElsUiThemes.vehicleTheme(themes, 99, hash), nil)
     Eq(ElsUiThemes.vehicleTheme(nil, 7, hash), nil)
 end)
+
+-- folder theme URLs
+
+Test('folder themes load from themes/<name>/index.html', function()
+    local theme = ElsUiThemes.parseManifest('classic', { api = 1 })
+    Eq(theme.source, 'folder')
+    Eq(theme.url, '../themes/classic/index.html')
+end)
+
+-- theme resources
+
+Test('a theme resource from its fxmanifest', function()
+    local theme = ElsUiThemes.parseResourceTheme('MISS-ELS-UI-honac-ecu', {
+        api = '1', page = 'dist/index.html', name = 'ECU remote', version = '1.0.0', author = 'Someone',
+    })
+
+    Eq(theme.name, 'miss-els-ui-honac-ecu', 'lower case id')
+    Eq(theme.resource, 'MISS-ELS-UI-honac-ecu')
+    Eq(theme.title, 'ECU remote')
+    Eq(theme.version, '1.0.0')
+    Eq(theme.source, 'resource')
+    Eq(theme.url, 'https://cfx-nui-MISS-ELS-UI-honac-ecu/dist/index.html')
+end)
+
+Test('a theme resource defaults to index.html and its resource name', function()
+    local theme = ElsUiThemes.parseResourceTheme('my_theme', { api = '1' })
+    Eq(theme.url, 'https://cfx-nui-my_theme/index.html')
+    Eq(theme.title, 'my_theme')
+end)
+
+Test('theme resources with a wrong API version or page are refused', function()
+    local theme, reason = ElsUiThemes.parseResourceTheme('x', { api = '2' })
+    Eq(theme, nil)
+    Eq(reason:find('must be 1') ~= nil, true)
+
+    Eq(ElsUiThemes.parseResourceTheme('x', {}), nil, 'no api')
+    Eq(ElsUiThemes.parseResourceTheme('x', { api = '1', page = '../other/index.html' }), nil, 'outside the resource')
+    Eq(ElsUiThemes.parseResourceTheme('x', { api = '1', page = '/index.html' }), nil, 'absolute')
+    Eq(ElsUiThemes.parseResourceTheme('x', { api = '1', page = 'index.php' }), nil, 'not html')
+    Eq(ElsUiThemes.parseResourceTheme('bad name', { api = '1' }), nil, 'resource name')
+end)
+
+Test('a theme resource replaces a folder theme with the same name', function()
+    local folders = {
+        ElsUiThemes.parseManifest('default', { api = 1 }),
+        ElsUiThemes.parseManifest('minimal', { api = 1 }),
+    }
+    local resources = { ElsUiThemes.parseResourceTheme('Minimal', { api = '1' }) }
+
+    local themes, replaced = ElsUiThemes.merge(folders, resources)
+    Eq(#themes, 2)
+    Eq(themes[1].name, 'default')
+    Eq(themes[2].source, 'resource')
+    Eq(replaced[1], 'minimal')
+end)
+
+Test('theme names are matched without regard to capitals', function()
+    local name, reason = ElsUiThemes.select({
+        installed = { ['miss-els-ui-honac-ecu'] = true, default = true },
+        globalTheme = 'MISS-ELS-UI-honac-ecu',
+    })
+    Eq(name, 'miss-els-ui-honac-ecu')
+    Eq(reason, 'global')
+end)

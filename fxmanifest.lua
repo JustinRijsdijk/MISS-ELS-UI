@@ -5,7 +5,7 @@ lua54 'yes'
 name 'MISS-ELS-UI'
 author 'Justin Rijsdijk'
 description 'HUD and control panel for MISS-ELS 3, with swappable themes.'
-version '0.2.0'
+version '0.3.0'
 
 dependency 'MISS-ELS'
 

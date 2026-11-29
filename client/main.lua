@@ -161,8 +161,10 @@ local function applyTheme(force)
     if name == currentTheme and not force then return end
     currentTheme = name
 
-    -- the host page loads themes/<name>/index.html; the theme then says 'ready'
-    SendNUIMessage({ type = 'host:theme', name = name })
+    -- the host page loads the theme's page (a themes/ folder or a theme
+    -- resource); the theme then says 'ready'
+    local theme = name and installedThemes()[name]
+    SendNUIMessage({ type = 'host:theme', name = name, url = theme and theme.url or nil })
 end
 
 local function notify(message)
@@ -199,7 +201,7 @@ RegisterCommand(Config.Command, function(_, args)
         return
     end
 
-    local name = args[2]:lower()
+    local name = ElsUiThemes.id(args[2])
     if name == 'reset' then
         DeleteResourceKvp('theme')
         applyTheme()

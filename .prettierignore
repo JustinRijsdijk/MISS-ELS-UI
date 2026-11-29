@@ -1,0 +1,9 @@
+node_modules
+**/dist
+package-lock.json
+*.md
+*.lua
+# built themes, and themes kept exactly as written
+themes/
+web/playwright-report
+web/test-results

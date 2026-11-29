@@ -72,3 +72,8 @@ lua5.4 tests/run.lua      # Lua tests
 To try a change in game, run `npm run build` and `restart MISS-ELS-UI`.
 
 CI runs all of this on every push and pull request. Pushing a tag like `v0.3.0` publishes a release with a ready-to-use zip and the single-file SDK.
+
+## License
+
+[MIT](LICENSE): you may use, change and share MISS-ELS-UI, including in your own themes and resources, as long as the license and copyright notice stay with it.
+

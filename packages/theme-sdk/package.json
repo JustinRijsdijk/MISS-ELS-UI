@@ -2,6 +2,7 @@
   "name": "miss-els-ui-theme-sdk",
   "version": "1.0.0",
   "description": "Make themes for MISS-ELS-UI: the protocol, types and helpers, for any framework or none.",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,7 +14,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "keywords": [

@@ -29,7 +29,7 @@ jobs:
       - name: Package the resource
         run: |
           mkdir -p dist/MISS-ELS-UI
-          cp -r fxmanifest.lua config.lua client shared server html themes docs README.md dist/MISS-ELS-UI/
+          cp -r fxmanifest.lua config.lua client shared server html themes docs README.md LICENSE dist/MISS-ELS-UI/
           cd dist && zip -r MISS-ELS-UI.zip MISS-ELS-UI
           # the SDK as one file, for themes without a build step
           cp ../packages/theme-sdk/dist/miss-els-ui-theme-sdk.js .

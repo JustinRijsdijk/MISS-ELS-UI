@@ -20,7 +20,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck -w packages/theme-sdk && npm run typecheck -w web",
-    "test": "npm test -w packages/theme-sdk && npm test -w web"
+    "test": "npm test -w packages/theme-sdk && npm test -w web",
+    "package": "bash scripts/package-resource.sh"
   },
   "devDependencies": {
     "@vue/eslint-config-typescript": "^14.9.0",

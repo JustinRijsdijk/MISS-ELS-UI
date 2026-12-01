@@ -4,6 +4,7 @@ themes/default/*
 
 # tooling
 node_modules/
+/dist/
 packages/*/dist/
 web/playwright-report/
 web/test-results/

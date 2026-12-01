@@ -25,9 +25,19 @@ Every change goes through MISS-ELS' `RequestVehicleState`, so the same rules app
 
 3. In game, bind a key to **Open the ELS control panel** under *Settings → Key Bindings → FiveM*. There is no default key, so it doesn't clash with other resources (you can set one in `config.lua`).
 
+## Documentation
+
+The [documentation](docs/README.md) has the details:
+
+- [Installation](docs/installation.md) and [configuration](docs/configuration.md)
+- [Using the HUD and control panel](docs/using.md)
+- [Themes](docs/themes.md) and the [theme SDK reference](docs/theme-sdk.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [How it works](docs/how-it-works.md) and [development](docs/development.md)
+
 ## Configuration
 
-See [`config.lua`](config.lua): the name of the MISS-ELS resource, whether to show the HUD, its position and size, the panel key, whether passengers may use the panel, and the themes.
+See [`config.lua`](config.lua) and [docs/configuration.md](docs/configuration.md): the name of the MISS-ELS resource, whether to show the HUD, its position and size, the panel key, whether passengers may use the panel, and the themes.
 
 ## Themes
 

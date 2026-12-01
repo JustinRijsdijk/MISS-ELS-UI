@@ -46,6 +46,8 @@ Every action goes through MISS-ELS, with the same rules as its keys, so a theme 
 
 Helpers: `findStage(vehicle, numberOrName)` finds a stage by number, or by name (a case-insensitive regular expression), and `toList(value)` turns Lua's `{}` into a list.
 
+For every type and option, see the [theme SDK reference](https://github.com/JustinRijsdijk/MISS-ELS-UI/blob/main/docs/theme-sdk.md).
+
 ## Without a build step
 
 Each [MISS-ELS-UI release](https://github.com/JustinRijsdijk/MISS-ELS-UI/releases) has the SDK as one file, `miss-els-ui-theme-sdk.js`:

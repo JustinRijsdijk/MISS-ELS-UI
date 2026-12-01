@@ -7,6 +7,8 @@ The look of MISS-ELS-UI comes from a **theme**: a web page that shows the vehicl
 
 More themes can be added as their own resource, or as a folder in `themes/`.
 
+This page covers installing and choosing themes, and making one. For every function and type of the SDK, see the [theme SDK reference](theme-sdk.md); for a skipped theme, see [Troubleshooting](troubleshooting.md#a-theme-is-skipped-or-missing-from-elsui).
+
 ## Installing a theme
 
 **As a resource (recommended).** Put the theme in your `resources` folder and start it, like any resource:

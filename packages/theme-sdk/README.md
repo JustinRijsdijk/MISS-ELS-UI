@@ -1,5 +1,7 @@
 # @justinrijsdijk/miss-els-ui-theme-sdk
 
+[![npm](https://img.shields.io/npm/v/@justinrijsdijk/miss-els-ui-theme-sdk)](https://www.npmjs.com/package/@justinrijsdijk/miss-els-ui-theme-sdk) [![Publish theme SDK](https://github.com/JustinRijsdijk/MISS-ELS-UI/actions/workflows/publish-sdk.yml/badge.svg)](https://github.com/JustinRijsdijk/MISS-ELS-UI/actions/workflows/publish-sdk.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/JustinRijsdijk/MISS-ELS-UI/blob/main/LICENSE)
+
 Make themes for [MISS-ELS-UI](https://github.com/JustinRijsdijk/MISS-ELS-UI), the HUD and control panel for [MISS-ELS](https://github.com/matsn0w/MISS-ELS). The SDK talks to MISS-ELS-UI for your theme: it keeps the vehicle's state up to date and has a function for every action. It works with any framework (Vue, React, Svelte, …) or none, and has TypeScript types.
 
 ```bash

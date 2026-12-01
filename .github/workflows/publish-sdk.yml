@@ -41,10 +41,21 @@ jobs:
             exit 1
           fi
 
+      # npm only says "404 Not Found" when trusted publishing fails, so check
+      # what we can here and log why npm's OIDC token exchange fails
+      - name: Check the OIDC token is available
+        run: |
+          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
+            echo "::error::This job has no OIDC token (id-token: write). npm trusted publishing needs it."
+            exit 1
+          fi
+          npm --version
+
       - name: Install
         run: npm ci
 
       # prepublishOnly builds and tests the SDK first
       - name: Publish
         working-directory: packages/theme-sdk
-        run: npm publish
+        # verbose: npm logs why the trusted publishing token exchange fails
+        run: npm publish --loglevel verbose

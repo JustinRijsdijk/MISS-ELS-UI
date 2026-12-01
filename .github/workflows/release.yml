@@ -1,7 +1,8 @@
 name: Release
 
-# Push a tag like v0.3.0 to publish a ready-to-use resource zip. The tag must
-# match the version in fxmanifest.lua. (sdk-v* tags publish the theme SDK, see
+# Push a tag like v0.3.0, or publish a release with a new tag on GitHub, to
+# get a ready-to-use resource zip on that release. The tag must match the
+# version in fxmanifest.lua. (sdk-v* tags publish the theme SDK, see
 # publish-sdk.yml.)
 #
 # Run it by hand (Actions > Release > Run workflow) to build the zip as a
@@ -73,9 +74,17 @@ jobs:
         with:
           name: release-assets
 
-      - name: Create the release
+      # A release made on GitHub for this tag (Releases > Draft a new release)
+      # keeps its title and notes and just gets the files; otherwise one is
+      # created with generated notes.
+      - name: Create the release or add the files to it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" MISS-ELS-UI.zip miss-els-ui-theme-sdk.js
-          --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          files=(MISS-ELS-UI.zip miss-els-ui-theme-sdk.js)
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+          fi

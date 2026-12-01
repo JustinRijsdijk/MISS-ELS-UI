@@ -29,8 +29,8 @@ npm view @justinrijsdijk/miss-els-ui-theme-sdk
 The major version follows the theme API version (`miss_els_ui_theme '1'`), so stay on 1.x until the API changes. From `packages/theme-sdk`:
 
 ```bash
-npm version patch --no-git-tag-version   # or minor
-cd ../.. && git commit -am "Chore: theme SDK 1.0.1" && git push
+npm version patch --no-git-tag-version   # or minor; npm install then updates package-lock.json
+cd ../.. && npm install && git commit -am "Chore: theme SDK 1.0.1" && git push
 cd packages/theme-sdk && npm publish
 ```
 

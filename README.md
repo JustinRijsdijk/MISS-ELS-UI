@@ -43,7 +43,7 @@ See [`config.lua`](config.lua) and [docs/configuration.md](docs/configuration.md
 
 The look comes from a theme. `default` and `minimal` are included; more themes can be installed as their own resource (`ensure my-theme`, found automatically) or as a folder in `themes/`. Which theme is shown:
 
-1. the player's own choice: `/elsui` lists the themes, `/elsui theme <name>` picks one, `/elsui theme reset` goes back (can be turned off with `Config.AllowPlayerThemes`)
+1. the player's own choice: `/elsui` lists the themes, `/elsui <name>` picks one, `/elsui reset` goes back (can be turned off with `Config.AllowPlayerThemes`)
 2. the theme for the vehicle model: `Config.VehicleThemes = { police3 = 'minimal' }`
 3. the server's theme: `Config.Theme`
 

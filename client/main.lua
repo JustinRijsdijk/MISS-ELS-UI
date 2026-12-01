@@ -177,13 +177,14 @@ local function notify(message)
     end
 end
 
---- /elsui            list the themes
---- /elsui theme NAME use a theme (saved for next time)
---- /elsui theme reset back to the server's choice
+--- /elsui              list the themes
+--- /elsui NAME         use a theme (saved for next time); /elsui theme NAME also works
+--- /elsui reset        back to the server's choice; /elsui theme reset also works
 RegisterCommand(Config.Command, function(_, args)
     local themes = installedThemes()
+    local command = ElsUiThemes.parseCommand(args)
 
-    if args[1] ~= 'theme' or not args[2] then
+    if command.action == 'list' then
         local names = {}
         for name, theme in pairs(themes) do
             names[#names + 1] = name .. (theme.title ~= name and (' (' .. theme.title .. ')') or '')
@@ -192,7 +193,7 @@ RegisterCommand(Config.Command, function(_, args)
         table.sort(names)
 
         notify('Themes: ' .. (#names > 0 and table.concat(names, ', ') or 'none installed')
-            .. (Config.AllowPlayerThemes and ('. Use /' .. Config.Command .. ' theme <name> to pick one.') or '.'))
+            .. (Config.AllowPlayerThemes and ('. Use /' .. Config.Command .. ' <name> to pick one.') or '.'))
         return
     end
 
@@ -201,14 +202,14 @@ RegisterCommand(Config.Command, function(_, args)
         return
     end
 
-    local name = ElsUiThemes.id(args[2])
-    if name == 'reset' then
+    if command.action == 'reset' then
         DeleteResourceKvp('theme')
         applyTheme()
         notify('Back to the server\'s theme: ' .. tostring(currentTheme) .. '.')
         return
     end
 
+    local name = command.name
     if not themes[name] then
         notify('There is no theme "' .. name .. '". Type /' .. Config.Command .. ' to see the themes.')
         return
@@ -220,7 +221,7 @@ RegisterCommand(Config.Command, function(_, args)
 end, false)
 
 TriggerEvent('chat:addSuggestion', '/' .. Config.Command, 'MISS-ELS UI: list or pick a theme', {
-    { name = 'theme', help = '"theme" followed by a theme name, or "theme reset"' },
+    { name = 'name', help = 'A theme name, or "reset". Leave empty to list the themes.' },
 })
 
 -- new or removed themes (resource restart)

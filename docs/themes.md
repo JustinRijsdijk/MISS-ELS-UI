@@ -35,7 +35,7 @@ Config.AllowPlayerThemes = true                   -- players may pick their own
 
 ## Which theme is shown
 
-1. The player's own choice, if `Config.AllowPlayerThemes` is on. Players use `/elsui` to list the themes, `/elsui theme <name>` to pick one (saved for their next visit), and `/elsui theme reset` to go back.
+1. The player's own choice, if `Config.AllowPlayerThemes` is on. Players use `/elsui` to list the themes, `/elsui <name>` to pick one (saved for their next visit), and `/elsui reset` to go back (`/elsui theme <name>` works too).
 2. The theme for the vehicle model, from `Config.VehicleThemes`.
 3. `Config.Theme`.
 4. `default`, or else any installed theme.

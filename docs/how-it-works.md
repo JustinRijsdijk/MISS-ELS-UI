@@ -50,7 +50,7 @@ It shares the list with every player in `GlobalState.elsUiThemes`, and updates i
 3. Every other message from Lua is passed to the theme as is.
 4. Messages from the theme (`{ source: "miss-els-ui", id, event, data }`) are passed to Lua's NUI callback with that name, but only `ready`, `action` and `close`. The answer goes back to the theme with the same `id`.
 
-When the theme changes (another vehicle, `/elsui theme`, a theme resource restarting), Lua sends `host:theme` again and the host swaps the iframe.
+When the theme changes (another vehicle, `/elsui <name>`, a theme resource restarting), Lua sends `host:theme` again and the host swaps the iframe.
 
 ## The theme
 

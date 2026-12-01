@@ -17,7 +17,8 @@ local function themeFolders()
         local folders = {}
         for line in handle:lines() do
             local name = line:gsub('%s+$', '')
-            if name ~= '' then folders[#folders + 1] = name end
+            -- skip ".", ".." and hidden folders, which some hosts include
+            if name ~= '' and name:sub(1, 1) ~= '.' then folders[#folders + 1] = name end
         end
         handle:close()
 

@@ -1,5 +1,7 @@
 # MISS-ELS-UI
 
+[![CI](https://github.com/JustinRijsdijk/MISS-ELS-UI/actions/workflows/ci.yml/badge.svg)](https://github.com/JustinRijsdijk/MISS-ELS-UI/actions/workflows/ci.yml) [![Publish theme SDK](https://github.com/JustinRijsdijk/MISS-ELS-UI/actions/workflows/publish-sdk.yml/badge.svg)](https://github.com/JustinRijsdijk/MISS-ELS-UI/actions/workflows/publish-sdk.yml) [![npm](https://img.shields.io/npm/v/@justinrijsdijk/miss-els-ui-theme-sdk?label=theme%20SDK)](https://www.npmjs.com/package/@justinrijsdijk/miss-els-ui-theme-sdk) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/JustinRijsdijk/MISS-ELS-UI/blob/main/LICENSE)
+
 A HUD and control panel for [MISS-ELS](https://github.com/matsn0w/MISS-ELS) 3, built only on its public API (the `els` state bag and its exports). It shows the light stages, siren, high beams, horn and indicators of the vehicle you're in, and lets you switch them with the mouse. The look comes from swappable **themes**.
 
 - **HUD**: always visible in an ELS vehicle. It shows each stage with its name and the key it's bound to, the active siren tone, flashing high beams, the horn and the indicators.

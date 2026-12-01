@@ -9,16 +9,16 @@
  *
  * Works with any framework, or none. See docs/themes.md in MISS-ELS-UI.
  */
-export { connect } from "./client";
-export type { ConnectOptions, ThemeClient, WindowLike } from "./client";
+export { connect } from "./client.js";
+export type { ConnectOptions, ThemeClient, WindowLike } from "./client.js";
 export {
   findStage,
   initialState,
   normalizeVehicle,
   reduce,
   toList,
-} from "./state";
-export { API_VERSION } from "./types";
+} from "./state.js";
+export { API_VERSION } from "./types.js";
 export type {
   ElsAction,
   HudPosition,
@@ -29,4 +29,4 @@ export type {
   ThemeEvent,
   ThemeState,
   VehicleView,
-} from "./types";
+} from "./types.js";

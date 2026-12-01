@@ -4,7 +4,7 @@ import type {
   StageView,
   ThemeState,
   VehicleView,
-} from "./types";
+} from "./types.js";
 
 const POSITIONS: HudPosition[] = [
   "bottom-right",

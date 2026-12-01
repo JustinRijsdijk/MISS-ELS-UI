@@ -50,7 +50,7 @@ The resource has these parts:
 - `client/`, `server/` and `shared/`: Lua. `client/view.lua` and `shared/themes.lua` are pure (no FiveM natives) and unit tested; `client/main.lua` talks to MISS-ELS and the UI, `server/themes.lua` finds the installed themes (folders and theme resources).
 - `html/`: the host page. It loads the selected theme in an iframe and relays messages (plain JavaScript, no build).
 - `themes/`: the included themes. `minimal` is plain HTML; `default` is built from `web/`.
-- `packages/theme-sdk/`: the theme SDK, published to npm. The default theme uses it too.
+- `packages/theme-sdk/`: the theme SDK, published to npm (see [docs/publishing.md](docs/publishing.md)). The default theme uses it too.
 - `web/`: the default theme, in Vue 3 + Tailwind CSS 4 (Vite, TypeScript). It builds into `themes/default/`.
 
 The JavaScript parts are an npm workspace; run these from the repository root:

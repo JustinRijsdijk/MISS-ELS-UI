@@ -6,11 +6,15 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "unpkg": "./dist/miss-els-ui-theme-sdk.js",
+  "jsdelivr": "./dist/miss-els-ui-theme-sdk.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./miss-els-ui-theme-sdk.js": "./dist/miss-els-ui-theme-sdk.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -25,6 +29,10 @@
     "nui",
     "theme"
   ],
+  "homepage": "https://github.com/JustinRijsdijk/MISS-ELS-UI/tree/main/packages/theme-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/JustinRijsdijk/MISS-ELS-UI/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JustinRijsdijk/MISS-ELS-UI.git",
@@ -36,7 +44,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --minify --format=iife --global-name=MissElsUi --target=chrome90 --outfile=dist/miss-els-ui-theme-sdk.js",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

@@ -56,6 +56,16 @@ Each [MISS-ELS-UI release](https://github.com/JustinRijsdijk/MISS-ELS-UI/release
 </script>
 ```
 
+The same file is in the npm package, at `node_modules/@justinrijsdijk/miss-els-ui-theme-sdk/dist/miss-els-ui-theme-sdk.js`.
+
+## Templates
+
+Start from a template, with the SDK set up and a theme resource ready to build:
+
+- [React](https://github.com/JustinRijsdijk/miss-els-ui-template-react) (Vite + TypeScript)
+- [Vue](https://github.com/JustinRijsdijk/miss-els-ui-template-vue) (Vite + TypeScript)
+- [Plain JavaScript](https://github.com/JustinRijsdijk/miss-els-ui-template-plain-js) (no build step)
+
 ## Making the theme a resource
 
 See [docs/themes.md](https://github.com/JustinRijsdijk/MISS-ELS-UI/blob/main/docs/themes.md): one line in your `fxmanifest.lua` (`miss_els_ui_theme '1'`) and MISS-ELS-UI finds your theme.

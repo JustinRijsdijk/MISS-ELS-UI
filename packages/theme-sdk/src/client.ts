@@ -1,5 +1,5 @@
-import { initialState, reduce } from "./state";
-import type { ElsAction, ThemeEvent, ThemeState } from "./types";
+import { initialState, reduce } from "./state.js";
+import type { ElsAction, ThemeEvent, ThemeState } from "./types.js";
 
 /** The parts of window the client uses (a real window in a theme). */
 export type WindowLike = {

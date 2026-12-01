@@ -1,6 +1,6 @@
 {
   "name": "@justinrijsdijk/miss-els-ui-theme-sdk",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Make themes for MISS-ELS-UI: the protocol, types and helpers, for any framework or none.",
   "license": "MIT",
   "type": "module",

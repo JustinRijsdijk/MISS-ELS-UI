@@ -1,0 +1,50 @@
+name: Publish theme SDK
+
+# Push a tag like sdk-v1.0.2 to publish packages/theme-sdk to npm. The tag
+# must match the version in its package.json. (v* tags are for MISS-ELS-UI
+# releases.)
+#
+# Uses npm trusted publishing: npm trusts this workflow (set up once on
+# npmjs.com, see docs/publishing.md), so no npm token is stored, and the
+# package gets provenance.
+on:
+  push:
+    tags: ["sdk-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Check the tag matches the version
+        run: |
+          version=$(node -p "require('./packages/theme-sdk/package.json').version")
+          if [ "$GITHUB_REF_NAME" != "sdk-v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match the SDK version $version (expected sdk-v$version)"
+            exit 1
+          fi
+
+      - name: Install
+        run: npm ci
+
+      # prepublishOnly builds and tests the SDK first
+      - name: Publish
+        working-directory: packages/theme-sdk
+        run: npm publish

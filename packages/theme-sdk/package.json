@@ -13,8 +13,21 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./miss-els-ui-theme-sdk.js": "./dist/miss-els-ui-theme-sdk.js",
+    "./global": {
+      "types": "./dist/global.d.ts"
+    },
+    "./miss-els-ui-theme-sdk.js": {
+      "types": "./dist/global.d.ts",
+      "default": "./dist/miss-els-ui-theme-sdk.js"
+    },
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "global": [
+        "./dist/global.d.ts"
+      ]
+    }
   },
   "files": [
     "dist",

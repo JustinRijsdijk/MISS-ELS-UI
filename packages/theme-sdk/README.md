@@ -56,6 +56,14 @@ Each [MISS-ELS-UI release](https://github.com/JustinRijsdijk/MISS-ELS-UI/release
 </script>
 ```
 
+For types and editor help in a theme like this, add `// @ts-check` and a reference to the global types at the top of your script:
+
+```js
+/// <reference types="@justinrijsdijk/miss-els-ui-theme-sdk/global" />
+// @ts-check
+const els = MissElsUi.connect();
+```
+
 The same file is in the npm package, at `node_modules/@justinrijsdijk/miss-els-ui-theme-sdk/dist/miss-els-ui-theme-sdk.js`.
 
 ## Templates

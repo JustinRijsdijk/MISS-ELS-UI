@@ -18,6 +18,14 @@ npm publish --dry-run             # builds, tests, and lists the files it would 
 npm publish                       # asks for your two-factor code
 ```
 
+### esbuild's install script
+
+npm 12 blocks dependencies' install scripts unless the project allows them. The root `package.json` allows esbuild's (it checks that esbuild's binary for your system is installed), in `allowScripts`, pinned to the installed version. When esbuild is updated, npm warns that its install script was skipped; approve the new version from the repository root, not from `packages/theme-sdk` (`install-scripts` doesn't work inside a workspace):
+
+```bash
+npm install-scripts approve esbuild
+```
+
 `npm publish` builds and tests the SDK first (`prepublishOnly`), so `dist/` is always fresh. Check it worked:
 
 ```bash
@@ -38,7 +46,8 @@ No git tag: the `v*` tags are for MISS-ELS-UI releases, and pushing one starts t
 
 ## What's in the package
 
-- `dist/index.js` and `.d.ts` files: the ES module and its types, for bundlers and Node
+- `dist/index.js` and `.d.ts` files: the ES module and its types, for bundlers and Node (checked with TypeScript `moduleResolution` `bundler`, `node16`, `nodenext` and `node10`)
+- `dist/global.d.ts`: types for `window.MissElsUi`, as `@justinrijsdijk/miss-els-ui-theme-sdk/global`
 - `dist/miss-els-ui-theme-sdk.js`: the same SDK as one file for a `<script>` tag (`window.MissElsUi`); also importable as `@justinrijsdijk/miss-els-ui-theme-sdk/miss-els-ui-theme-sdk.js`, and on CDNs like `https://cdn.jsdelivr.net/npm/@justinrijsdijk/miss-els-ui-theme-sdk@1`
 
 ## The templates

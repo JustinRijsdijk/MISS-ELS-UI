@@ -1,6 +1,6 @@
 {
   "name": "@justinrijsdijk/miss-els-ui-theme-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make themes for MISS-ELS-UI: the protocol, types and helpers, for any framework or none.",
   "license": "MIT",
   "type": "module",
@@ -13,8 +13,21 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./miss-els-ui-theme-sdk.js": "./dist/miss-els-ui-theme-sdk.js",
+    "./global": {
+      "types": "./dist/global.d.ts"
+    },
+    "./miss-els-ui-theme-sdk.js": {
+      "types": "./dist/global.d.ts",
+      "default": "./dist/miss-els-ui-theme-sdk.js"
+    },
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "global": [
+        "./dist/global.d.ts"
+      ]
+    }
   },
   "files": [
     "dist",

@@ -35,7 +35,9 @@ If the server allows it, you can choose your own look:
 | Command | What it does |
 | --- | --- |
 | `/elsui` | List the installed themes. The one you see now has a `*`. |
-| `/elsui theme <name>` | Use that theme. It's saved for your next visit. |
-| `/elsui theme reset` | Go back to the server's theme. |
+| `/elsui <name>` | Use that theme. It's saved for your next visit. |
+| `/elsui reset` | Go back to the server's theme. |
+
+`/elsui theme <name>` and `/elsui theme reset` work too. Theme names aren't case sensitive.
 
 The command may have another name on your server; the chat suggestions show it.

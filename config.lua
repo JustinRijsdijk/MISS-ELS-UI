@@ -38,7 +38,7 @@ Config.VehicleThemes = {}
 -- Their choice goes before vehicle themes.
 Config.AllowPlayerThemes = true
 
--- Command to list and pick themes: /elsui, /elsui theme <name>, /elsui theme reset
+-- Command to list and pick themes: /elsui, /elsui <name>, /elsui reset
 Config.Command = 'elsui'
 
 -- Only needed when your host doesn't allow listing files (the server console

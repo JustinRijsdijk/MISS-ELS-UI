@@ -36,7 +36,7 @@ A default key only reaches players the first time they join with the resource ru
 | --- | --- | --- |
 | `Config.Theme` | `'default'` | The theme everyone sees, unless a vehicle or player has another one. |
 | `Config.VehicleThemes` | `{}` | A theme per vehicle model, by spawn name: `{ police3 = 'minimal', fbi = 'my-theme' }`. |
-| `Config.AllowPlayerThemes` | `true` | Let players pick their own theme with `/elsui theme <name>`. Their choice is saved on their PC and goes before vehicle themes. |
+| `Config.AllowPlayerThemes` | `true` | Let players pick their own theme with `/elsui <name>`. Their choice is saved on their PC and goes before vehicle themes. |
 | `Config.Command` | `'elsui'` | The chat command to list and pick themes. |
 | `Config.Themes` | `{ 'default' }` | Only needed when your host doesn't allow listing files: the theme folders in `themes/` to load. Theme resources are always found. |
 

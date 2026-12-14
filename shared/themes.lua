@@ -166,3 +166,29 @@ function ElsUiThemes.vehicleTheme(vehicleThemes, model, hash)
 
     return nil
 end
+
+--- Reads the arguments of the theme command (Config.Command). All of these work:
+---   /elsui                 list the themes (also /elsui list, /elsui theme)
+---   /elsui <name>          use a theme
+---   /elsui reset           back to the server's theme
+---   /elsui theme <name>    the same, with the word "theme" first (any case)
+---   /elsui theme reset
+--- "list" and "reset" can't be theme names here; "theme" can, as /elsui theme theme.
+--- @param args string[] the command's arguments
+--- @return table { action = 'list' } | { action = 'reset' } | { action = 'set', name = id }
+function ElsUiThemes.parseCommand(args)
+    local words = {}
+    for _, arg in ipairs(type(args) == 'table' and args or {}) do
+        if type(arg) == 'string' and arg ~= '' then words[#words + 1] = arg end
+    end
+
+    -- the optional word "theme" before the name
+    local keyword = ElsUiThemes.id(words[1])
+    if keyword == 'theme' or keyword == 'themes' then table.remove(words, 1) end
+
+    local name = ElsUiThemes.id(words[1])
+    if not name or name == 'list' then return { action = 'list' } end
+    if name == 'reset' then return { action = 'reset' } end
+
+    return { action = 'set', name = name }
+end

@@ -28,7 +28,7 @@ A theme resource must be started (`ensure my-theme`). The order in `server.cfg` 
 
 ## The wrong theme shows
 
-The order is: the player's own choice, then `Config.VehicleThemes`, then `Config.Theme`, then `default`. A player who picked a theme keeps it until `/elsui theme reset`, unless you set `Config.AllowPlayerThemes = false`. `Config.VehicleThemes` uses spawn names (`police3`), not display names.
+The order is: the player's own choice, then `Config.VehicleThemes`, then `Config.Theme`, then `default`. A player who picked a theme keeps it until `/elsui reset`, unless you set `Config.AllowPlayerThemes = false`. `Config.VehicleThemes` uses spawn names (`police3`), not display names.
 
 ## The panel doesn't open
 
